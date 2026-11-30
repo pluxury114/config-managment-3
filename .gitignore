@@ -10,3 +10,4 @@ dist/
 *.bin
 *.csv
 .DS_Store
+.vs/

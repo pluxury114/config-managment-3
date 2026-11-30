@@ -1,0 +1,45 @@
+# signal: in-place absolute values for a vector of length 10
+# Stage 5: initialize signed values, then ABS + STORE each cell
+
+LOAD -1
+STORE 300
+LOAD -2
+STORE 301
+LOAD -3
+STORE 302
+LOAD -5
+STORE 303
+LOAD -8
+STORE 304
+LOAD 13
+STORE 305
+LOAD 21
+STORE 306
+LOAD -34
+STORE 307
+LOAD 55
+STORE 308
+LOAD -89
+STORE 309
+
+# Element-wise computation and in-place replacement
+ABS 300
+STORE 300
+ABS 301
+STORE 301
+ABS 302
+STORE 302
+ABS 303
+STORE 303
+ABS 304
+STORE 304
+ABS 305
+STORE 305
+ABS 306
+STORE 306
+ABS 307
+STORE 307
+ABS 308
+STORE 308
+ABS 309
+STORE 309

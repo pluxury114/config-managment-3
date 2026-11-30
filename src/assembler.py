@@ -16,11 +16,12 @@ def parse_source(source):
         name = parts[0].upper()
         if name not in SPECS:
             raise ValueError(f"Строка {number}: неизвестная команда {name}")
-        count = 1 if SPECS[name].operand_bits == 0 else 2
+        needs_operand = bool(SPECS[name].operand_bits)
+        count = 1 + needs_operand
         if len(parts) != count:
             raise ValueError(f"Строка {number}: неверное число аргументов")
         try:
-            operand = int(parts[1], 0) if count == 2 else None
+            operand = int(parts[1], 0) if needs_operand else None
         except ValueError as error:
             raise ValueError(
                 f"Строка {number}: аргумент должен быть целым числом"

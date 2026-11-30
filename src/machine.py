@@ -3,7 +3,7 @@
 import csv
 from pathlib import Path
 
-from .isa import MAX_ADDRESS, decode_one
+from .isa import MAX_ADDRESS, MIN_ADDRESS, decode_one
 
 
 MAX_DUMP_CELLS = 100_000
@@ -31,7 +31,10 @@ class Machine:
     @staticmethod
     def check_address(address):
         """Reject addresses not representable in the VM address space."""
-        if type(address) is not int or not 0 <= address <= MAX_ADDRESS:
+        if (
+            type(address) is not int
+            or not MIN_ADDRESS <= address <= MAX_ADDRESS
+        ):
             raise ValueError(f"Недопустимый адрес памяти: {address}")
 
     def execute(self, instruction):
@@ -45,7 +48,9 @@ class Machine:
         elif instruction.name == "ABS":
             self.accumulator = abs(self.read(instruction.operand))
         else:
-            raise ValueError(f"Операция пока не реализована: {instruction.name}")
+            raise ValueError(
+                f"Операция не реализована: {instruction.name}"
+            )
 
     def run(self, program):
         """Fetch variable-length instructions from the encoded program."""

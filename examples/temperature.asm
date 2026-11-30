@@ -1,0 +1,45 @@
+# temperature: in-place absolute values for a vector of length 10
+# Stage 5: initialize signed values, then ABS + STORE each cell
+
+LOAD -12
+STORE 100
+LOAD 0
+STORE 101
+LOAD 7
+STORE 102
+LOAD -19
+STORE 103
+LOAD 22
+STORE 104
+LOAD -1
+STORE 105
+LOAD -500
+STORE 106
+LOAD 42
+STORE 107
+LOAD 3
+STORE 108
+LOAD -9
+STORE 109
+
+# Element-wise computation and in-place replacement
+ABS 100
+STORE 100
+ABS 101
+STORE 101
+ABS 102
+STORE 102
+ABS 103
+STORE 103
+ABS 104
+STORE 104
+ABS 105
+STORE 105
+ABS 106
+STORE 106
+ABS 107
+STORE 107
+ABS 108
+STORE 108
+ABS 109
+STORE 109

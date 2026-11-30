@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 
 OPCODE_BITS = 7
+MIN_ADDRESS = 0
 MAX_ADDRESS = (1 << 22) - 1
 
 
@@ -38,7 +39,7 @@ def validate_instruction(instruction):
     if spec is None:
         raise ValueError(f"Неизвестная команда: {instruction.name}")
     value = instruction.operand
-    if spec.operand_bits == 0:
+    if not spec.operand_bits:
         if value is not None:
             raise ValueError(f"{instruction.name} не принимает аргумент")
         return
@@ -86,7 +87,7 @@ def decode_one(program, offset):
     word = int.from_bytes(program[offset:offset + spec.size], "little")
     if word >> (OPCODE_BITS + spec.operand_bits):
         raise ValueError("У команды установлены неиспользуемые старшие биты")
-    if spec.operand_bits == 0:
+    if not spec.operand_bits:
         return Instruction(name), offset + spec.size
     operand = (word >> OPCODE_BITS) & ((1 << spec.operand_bits) - 1)
     if name == "LOAD" and operand & (1 << (spec.operand_bits - 1)):

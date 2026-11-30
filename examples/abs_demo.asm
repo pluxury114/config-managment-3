@@ -1,0 +1,13 @@
+# Verify ABS reads memory and returns the result to accumulator
+LOAD -23
+STORE 450
+ABS 450
+STORE 451
+LOAD 0
+STORE 452
+ABS 452
+STORE 453
+LOAD 19
+STORE 454
+ABS 454
+STORE 455

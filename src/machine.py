@@ -42,6 +42,8 @@ class Machine:
             self.accumulator = self.read(self.accumulator)
         elif instruction.name == "STORE":
             self.write(instruction.operand, self.accumulator)
+        elif instruction.name == "ABS":
+            self.accumulator = abs(self.read(instruction.operand))
         else:
             raise ValueError(f"Операция пока не реализована: {instruction.name}")
 

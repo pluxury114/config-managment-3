@@ -3,7 +3,10 @@
 import argparse
 import sys
 
-from .assembler import format_ir, load_source
+from pathlib import Path
+
+from .assembler import load_source
+from .isa import encode_program
 
 
 def make_parser():
@@ -22,10 +25,13 @@ def main(argv=None):
     args = make_parser().parse_args(argv)
     try:
         instructions = load_source(args.input)
+        data = encode_program(instructions)
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(data)
+        print(f"Ассемблировано команд: {len(instructions)}")
         if args.test:
-            for instruction in instructions:
-                print(format_ir(instruction))
-        print(f"Разобрано команд: {len(instructions)}")
+            print(", ".join(f"0x{byte:02X}" for byte in data))
         return 0
     except (OSError, ValueError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)

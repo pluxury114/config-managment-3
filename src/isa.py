@@ -54,3 +54,18 @@ def validate_instruction(instruction):
             f"{instruction.name}: аргумент вне диапазона "
             f"{minimum}..{maximum}: {value}"
         )
+
+
+def encode_instruction(instruction):
+    """Pack the opcode and operand into little-endian instruction bytes."""
+    validate_instruction(instruction)
+    spec = SPECS[instruction.name]
+    unsigned = instruction.operand or 0
+    mask = (1 << spec.operand_bits) - 1
+    word = spec.opcode | ((unsigned & mask) << OPCODE_BITS)
+    return word.to_bytes(spec.size, byteorder="little")
+
+
+def encode_program(instructions):
+    """Assemble a sequence of intermediate instructions."""
+    return b"".join(encode_instruction(item) for item in instructions)

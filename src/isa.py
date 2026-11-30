@@ -69,3 +69,36 @@ def encode_instruction(instruction):
 def encode_program(instructions):
     """Assemble a sequence of intermediate instructions."""
     return b"".join(encode_instruction(item) for item in instructions)
+
+
+def decode_one(program, offset):
+    """Decode one instruction and return it with the next byte position."""
+    if offset >= len(program):
+        raise ValueError("Нет команды по указанному смещению")
+    opcode = program[offset] & ((1 << OPCODE_BITS) - 1)
+    for name, spec in SPECS.items():
+        if spec.opcode == opcode:
+            break
+    else:
+        raise ValueError(f"Неизвестный код операции: {opcode}")
+    if offset + spec.size > len(program):
+        raise ValueError("Обрезанная машинная команда")
+    word = int.from_bytes(program[offset:offset + spec.size], "little")
+    if word >> (OPCODE_BITS + spec.operand_bits):
+        raise ValueError("У команды установлены неиспользуемые старшие биты")
+    if spec.operand_bits == 0:
+        return Instruction(name), offset + spec.size
+    operand = (word >> OPCODE_BITS) & ((1 << spec.operand_bits) - 1)
+    if name == "LOAD" and operand & (1 << (spec.operand_bits - 1)):
+        operand -= 1 << spec.operand_bits
+    return Instruction(name, operand), offset + spec.size
+
+
+def decode_program(program):
+    """Decode an entire program without assuming fixed-size commands."""
+    instructions = []
+    offset = 0
+    while offset < len(program):
+        instruction, offset = decode_one(program, offset)
+        instructions.append(instruction)
+    return instructions
